@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>SQLite no Browser</title>
+</head>
+
+<body>
+
+    <h1>Usuarios</h1>
+    <pre id="output-usuarios"></pre>
+
+    <pre id="output-posts"></pre>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-wasm.js"></script>
+
+    <script>
+        async function carregarDB() {
+
+            const SQL = await initSqlJs({
+
+                locateFile: file =>
+                    `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/${file}`
+            })
+
+            // baixa o sqlite do github
+            const response = await fetch(
+                "https://raw.githubusercontent.com/talilotarlison/usuarios-sqlitedb/main/usuarios.db"
+
+            );
+
+            const buffer = await response.arrayBuffer();
+
+            // abre banco
+            const db = new SQL.Database(new Uint8Array(buffer));
+
+            // executa query
+            const usuarios = db.exec("SELECT * FROM usuarios");
+            document.getElementById("output-usuarios").textContent =
+                JSON.stringify(usuarios, null, 2);
+
+            const posts = db.exec("SELECT * FROM posts");
+            document.getElementById("output-posts").textContent =
+                JSON.stringify(posts, null, 2);
+
+
+
+        }
+
+        carregarDB();
+    </script>
+
+</body>
+
+</html>
