@@ -36,3 +36,5 @@ INSERT INTO posts (usuario_id, titulo, conteudo) VALUES
 
 -- consulta dados
 SELECT * from usuarios;
+
+SELECT * from posts;
